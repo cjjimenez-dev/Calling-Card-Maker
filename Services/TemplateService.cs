@@ -567,111 +567,134 @@ namespace Calling_Card_Generator.Services
                 TextColor = "#FFFFFF", Alignment = TextAlignment.Center, ZIndex = 1
             });
 
-            // Section 1: Software & Business Solutions Card
+            // Section 1: Software & Business Solutions Card (All 8 Real Brand Logos)
             template.Back.Elements.Add(new ShapeElement
             {
-                X = 12, Y = 30, Width = 312, Height = 58, CornerRadius = 5,
+                X = 12, Y = 28, Width = 312, Height = 74, CornerRadius = 5,
                 ShapeKind = ShapeType.Rectangle,
                 FillColor = "#F0F9FF", StrokeColor = "#BAE6FD", StrokeThickness = 0.8, ZIndex = 1
             });
             template.Back.Elements.Add(new TextElement
             {
-                X = 20, Y = 34, Width = 296, Height = 12,
+                X = 20, Y = 31, Width = 296, Height = 11,
                 Text = "SOFTWARE & ENTERPRISE SOLUTIONS",
-                FontFamily = "Segoe UI", FontSize = 6.2, IsBold = true,
+                FontFamily = "Segoe UI", FontSize = 6.0, IsBold = true,
                 TextColor = "#0369A1", Alignment = TextAlignment.Left, ZIndex = 2
             });
 
-            // Software Pills Row 1: MYOB | QnE | MY Enterprise | HRIS & Payroll
-            string[] row1Labels = { "MYOB\nAccounting & Retail", "QnE\nFinancial Solutions", "MY Enterprise\nRetail Software", "HRIS & Payroll\nSystem" };
-            for (int i = 0; i < 4; i++)
+            // Helper definitions for Row 1 (MYOB, QnE, MY Enterprise, MW HRIS)
+            var row1Items = new (string File, double ImgW, double ImgH, string Caption)[]
+            {
+                ("logo_myob.png", 38, 18, "Accounting & Retail"),
+                ("logo_qne.png", 34, 18, "Financial Solutions"),
+                ("logo_my_enterprise.png", 44, 18, "Retail Software"),
+                ("logo_mw_hris.png", 18, 18, "HRIS & Payroll")
+            };
+            for (int i = 0; i < row1Items.Length; i++)
             {
                 double px = 18 + i * 76;
+                var it = row1Items[i];
                 template.Back.Elements.Add(new ShapeElement
                 {
-                    X = px, Y = 47, Width = 72, Height = 18, CornerRadius = 3,
+                    X = px, Y = 43, Width = 72, Height = 27, CornerRadius = 3,
                     ShapeKind = ShapeType.Rectangle,
                     FillColor = "#FFFFFF", StrokeColor = "#CBD5E1", StrokeThickness = 0.6, ZIndex = 2
                 });
+                string p = Path.Combine(baseDir, "Assets", it.File);
+                string b64 = File.Exists(p) ? ImageFileToBase64(p) : string.Empty;
+                if (!string.IsNullOrEmpty(b64))
+                {
+                    template.Back.Elements.Add(new ImageElement
+                    {
+                        X = px + (72 - it.ImgW) / 2.0,
+                        Y = 44.5 + (18 - it.ImgH) / 2.0,
+                        Width = it.ImgW,
+                        Height = it.ImgH,
+                        ImageBase64 = b64,
+                        ImagePath = p,
+                        Stretch = System.Windows.Media.Stretch.Uniform,
+                        ZIndex = 3
+                    });
+                }
                 template.Back.Elements.Add(new TextElement
                 {
-                    X = px + 2, Y = 48.5, Width = 68, Height = 16,
-                    Text = row1Labels[i],
-                    FontFamily = "Segoe UI", FontSize = 5.4, IsBold = true,
-                    TextColor = "#071A52", Alignment = TextAlignment.Center, ZIndex = 3
+                    X = px + 1, Y = 62.5, Width = 70, Height = 7,
+                    Text = it.Caption,
+                    FontFamily = "Segoe UI", FontSize = 4.6, IsBold = true,
+                    TextColor = "#475569", Alignment = TextAlignment.Center, ZIndex = 3
                 });
             }
 
-            // Software Pills Row 2 (New Additions): PAR | iVend | AutoCount | POSIFLEX
-            string[] row2Labels = { "PAR", "iVend", "AutoCount" };
-            for (int i = 0; i < 3; i++)
+            // Row 2 (New Additions with Crisp Brand Logos): PAR | iVend | AutoCount | POSIFLEX
+            var row2Items = new (string File, double ImgW, double ImgH, string BorderColor)[]
+            {
+                ("logo_par.png", 52, 15, "#0EA5E9"),
+                ("logo_ivend.png", 46, 19, "#0EA5E9"),
+                ("logo_autocount.png", 62, 13, "#0EA5E9"),
+                ("logo_posiflex.png", 62, 13, "#E60012")
+            };
+            for (int i = 0; i < row2Items.Length; i++)
             {
                 double px = 18 + i * 76;
+                var it = row2Items[i];
                 template.Back.Elements.Add(new ShapeElement
                 {
-                    X = px, Y = 68, Width = 72, Height = 16, CornerRadius = 3,
+                    X = px, Y = 74, Width = 72, Height = 23, CornerRadius = 3,
                     ShapeKind = ShapeType.Rectangle,
-                    FillColor = "#071A52", StrokeColor = "#0EA5E9", StrokeThickness = 0.7, ZIndex = 2
+                    FillColor = "#FFFFFF", StrokeColor = it.BorderColor, StrokeThickness = 0.8, ZIndex = 2
                 });
-                template.Back.Elements.Add(new TextElement
+                string p = Path.Combine(baseDir, "Assets", it.File);
+                string b64 = File.Exists(p) ? ImageFileToBase64(p) : string.Empty;
+                if (!string.IsNullOrEmpty(b64))
                 {
-                    X = px + 2, Y = 71, Width = 68, Height = 12,
-                    Text = row2Labels[i],
-                    FontFamily = "Segoe UI", FontSize = 6.8, IsBold = true,
-                    TextColor = "#FFFFFF", Alignment = TextAlignment.Center, ZIndex = 3
-                });
-            }
-            // 4th pill in Row 2: POSIFLEX logo card
-            template.Back.Elements.Add(new ShapeElement
-            {
-                X = 246, Y = 68, Width = 72, Height = 16, CornerRadius = 3,
-                ShapeKind = ShapeType.Rectangle,
-                FillColor = "#FFFFFF", StrokeColor = "#E60012", StrokeThickness = 0.7, ZIndex = 2
-            });
-            if (!string.IsNullOrEmpty(posiflexBase64))
-            {
-                template.Back.Elements.Add(new ImageElement
-                {
-                    X = 252, Y = 70, Width = 60, Height = 12,
-                    ImageBase64 = posiflexBase64, ImagePath = posiflexPath,
-                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 3
-                });
+                    template.Back.Elements.Add(new ImageElement
+                    {
+                        X = px + (72 - it.ImgW) / 2.0,
+                        Y = 74 + (23 - it.ImgH) / 2.0,
+                        Width = it.ImgW,
+                        Height = it.ImgH,
+                        ImageBase64 = b64,
+                        ImagePath = p,
+                        Stretch = System.Windows.Media.Stretch.Uniform,
+                        ZIndex = 3
+                    });
+                }
             }
 
             // Section 2: Hardware, POS & Security Peripherals Card
             template.Back.Elements.Add(new ShapeElement
             {
-                X = 12, Y = 93, Width = 312, Height = 68, CornerRadius = 5,
+                X = 12, Y = 106, Width = 312, Height = 56, CornerRadius = 5,
                 ShapeKind = ShapeType.Rectangle,
                 FillColor = "#FFFFFF", StrokeColor = "#CBD5E1", StrokeThickness = 0.8, ZIndex = 1
             });
             template.Back.Elements.Add(new TextElement
             {
-                X = 20, Y = 97, Width = 296, Height = 12,
+                X = 20, Y = 109, Width = 296, Height = 11,
                 Text = "POS HARDWARE, PERIPHERALS & SECURITY",
-                FontFamily = "Segoe UI", FontSize = 6.2, IsBold = true,
+                FontFamily = "Segoe UI", FontSize = 6.0, IsBold = true,
                 TextColor = "#071A52", Alignment = TextAlignment.Left, ZIndex = 2
             });
 
             template.Back.Elements.Add(new TextElement
             {
-                X = 20, Y = 111, Width = 98, Height = 46,
+                X = 20, Y = 121, Width = 98, Height = 39,
                 Text = "• POS Units & Peripherals\n• Posiflex POS Terminals\n• All-in-One Mobile Solution\n• YOUJIE Barcode Scanners",
-                FontFamily = "Segoe UI", FontSize = 6.0,
+                FontFamily = "Segoe UI", FontSize = 5.7,
                 TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
             });
             template.Back.Elements.Add(new TextElement
             {
-                X = 122, Y = 111, Width = 96, Height = 46,
+                X = 122, Y = 121, Width = 96, Height = 39,
                 Text = "• Barcode Printers\n• ID Card Printers\n• Price Verifiers\n• Wireless Paging Solutions",
-                FontFamily = "Segoe UI", FontSize = 6.0,
+                FontFamily = "Segoe UI", FontSize = 5.7,
                 TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
             });
             template.Back.Elements.Add(new TextElement
             {
-                X = 222, Y = 111, Width = 98, Height = 46,
+                X = 222, Y = 121, Width = 98, Height = 39,
                 Text = "• CCTV & Surveillance\n• Biometric & ID Systems\n• POS Ribbons & Covers\n• Thermal & Receipt Paper",
-                FontFamily = "Segoe UI", FontSize = 6.0,
+                FontFamily = "Segoe UI", FontSize = 5.7,
                 TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
             });
 
