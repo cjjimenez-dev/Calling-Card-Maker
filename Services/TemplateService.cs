@@ -258,10 +258,37 @@ namespace Calling_Card_Generator.Services
             });
             template.Back.Elements.Add(new TextElement
             {
-                X = 22, Y = 78, Width = 208, Height = 13,
+                X = 22, Y = 77, Width = 208, Height = 12,
                 Text = "OUR SOFTWARE & POS SOLUTIONS",
                 FontFamily = "Segoe UI", FontSize = 6.3, IsBold = true,
                 TextColor = "#0B1D4B", Alignment = TextAlignment.Left, ZIndex = 4
+            });
+
+            // Highlighted Flagship Cards: wBox Restaurant & QSOLVE
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 20, Y = 91, Width = 102, Height = 40, CornerRadius = 5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#FFFFFF", StrokeColor = "#2563EB", StrokeThickness = 1.2, ZIndex = 4
+            });
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 20, Y = 91, Width = 102, Height = 3, CornerRadius = 1.5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#2563EB", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 5
+            });
+
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 130, Y = 91, Width = 102, Height = 40, CornerRadius = 5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#FFFFFF", StrokeColor = "#2563EB", StrokeThickness = 1.2, ZIndex = 4
+            });
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 130, Y = 91, Width = 102, Height = 3, CornerRadius = 1.5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#2563EB", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 5
             });
 
             string wboxPath = Path.Combine(baseDir, "Assets", "logo_wbox.png");
@@ -270,45 +297,9 @@ namespace Calling_Card_Generator.Services
             {
                 template.Back.Elements.Add(new ImageElement
                 {
-                    X = 22, Y = 96, Width = 62, Height = 22,
+                    X = 27, Y = 97, Width = 88, Height = 31,
                     ImageBase64 = wboxBase64, ImagePath = wboxPath,
-                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 5
-                });
-            }
-
-            string hotelKeyPath = Path.Combine(baseDir, "Assets", "logo_hotelkey.png");
-            string hotelKeyBase64 = File.Exists(hotelKeyPath) ? ImageFileToBase64(hotelKeyPath) : string.Empty;
-            if (!string.IsNullOrEmpty(hotelKeyBase64))
-            {
-                template.Back.Elements.Add(new ImageElement
-                {
-                    X = 93, Y = 99, Width = 68, Height = 17,
-                    ImageBase64 = hotelKeyBase64, ImagePath = hotelKeyPath,
                     Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 6
-                });
-            }
-
-            string posiflexPath = Path.Combine(baseDir, "Assets", "logo_posiflex.png");
-            string posiflexBase64 = File.Exists(posiflexPath) ? ImageFileToBase64(posiflexPath) : string.Empty;
-            if (!string.IsNullOrEmpty(posiflexBase64))
-            {
-                template.Back.Elements.Add(new ImageElement
-                {
-                    X = 169, Y = 101, Width = 60, Height = 12,
-                    ImageBase64 = posiflexBase64, ImagePath = posiflexPath,
-                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 7
-                });
-            }
-
-            string optCtrlPath = Path.Combine(baseDir, "Assets", "logo_optimum_control.png");
-            string optCtrlBase64 = File.Exists(optCtrlPath) ? ImageFileToBase64(optCtrlPath) : string.Empty;
-            if (!string.IsNullOrEmpty(optCtrlBase64))
-            {
-                template.Back.Elements.Add(new ImageElement
-                {
-                    X = 24, Y = 131, Width = 104, Height = 32,
-                    ImageBase64 = optCtrlBase64, ImagePath = optCtrlPath,
-                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 8
                 });
             }
 
@@ -318,9 +309,46 @@ namespace Calling_Card_Generator.Services
             {
                 template.Back.Elements.Add(new ImageElement
                 {
-                    X = 138, Y = 139, Width = 90, Height = 15,
+                    X = 135, Y = 104, Width = 92, Height = 15,
                     ImageBase64 = qsolveBase64, ImagePath = qsolvePath,
-                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 9
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 6
+                });
+            }
+
+            // Supporting Solutions Row: Optimum Control, HotelKey, POSIFLEX
+            string optCtrlPath = Path.Combine(baseDir, "Assets", "logo_optimum_control.png");
+            string optCtrlBase64 = File.Exists(optCtrlPath) ? ImageFileToBase64(optCtrlPath) : string.Empty;
+            if (!string.IsNullOrEmpty(optCtrlBase64))
+            {
+                template.Back.Elements.Add(new ImageElement
+                {
+                    X = 20, Y = 140, Width = 86, Height = 27,
+                    ImageBase64 = optCtrlBase64, ImagePath = optCtrlPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 7
+                });
+            }
+
+            string hotelKeyPath = Path.Combine(baseDir, "Assets", "logo_hotelkey.png");
+            string hotelKeyBase64 = File.Exists(hotelKeyPath) ? ImageFileToBase64(hotelKeyPath) : string.Empty;
+            if (!string.IsNullOrEmpty(hotelKeyBase64))
+            {
+                template.Back.Elements.Add(new ImageElement
+                {
+                    X = 113, Y = 146, Width = 60, Height = 15,
+                    ImageBase64 = hotelKeyBase64, ImagePath = hotelKeyPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 7
+                });
+            }
+
+            string posiflexPath = Path.Combine(baseDir, "Assets", "logo_posiflex.png");
+            string posiflexBase64 = File.Exists(posiflexPath) ? ImageFileToBase64(posiflexPath) : string.Empty;
+            if (!string.IsNullOrEmpty(posiflexBase64))
+            {
+                template.Back.Elements.Add(new ImageElement
+                {
+                    X = 179, Y = 148, Width = 53, Height = 11,
+                    ImageBase64 = posiflexBase64, ImagePath = posiflexPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 7
                 });
             }
 
