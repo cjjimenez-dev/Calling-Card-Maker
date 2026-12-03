@@ -132,6 +132,17 @@ namespace Calling_Card_Generator
             using (var fs = File.Create(sheetPng)) { enc.Save(fs); }
             Console.WriteLine($"OK ({new FileInfo(sheetPng).Length} bytes)");
 
+            // 6. BCS Template Test
+            Console.Write("[TEST 7] Generating & rendering BCS Systems & Technologies template at 300 DPI... ");
+            var bcs = TemplateService.CreateBcsLandscapeTemplate(baseDir);
+            string bcsFrontPng = Path.Combine(testDir, "bcs_front_300dpi.png");
+            string bcsBackPng = Path.Combine(testDir, "bcs_back_300dpi.png");
+            CardRenderer.ExportToPng(bcs.Front, bcs.WidthWpf, bcs.HeightWpf, bcsFrontPng, 300.0);
+            CardRenderer.ExportToPng(bcs.Back, bcs.WidthWpf, bcs.HeightWpf, bcsBackPng, 300.0);
+            if (!File.Exists(bcsFrontPng) || !File.Exists(bcsBackPng))
+                throw new Exception("BCS PNG export failed!");
+            Console.WriteLine($"OK (Front: {new FileInfo(bcsFrontPng).Length} bytes, Back: {new FileInfo(bcsBackPng).Length} bytes)");
+
             Console.WriteLine("==================================================");
             Console.WriteLine("   ALL TESTS PASSED SUCCESSFULLY! (100% READY)");
             Console.WriteLine("==================================================");

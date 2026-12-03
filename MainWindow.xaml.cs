@@ -321,6 +321,7 @@ namespace Calling_Card_Generator
 
             CmbPresets.Items.Clear();
             CmbPresets.Items.Add(new ComboBoxItem { Content = "Vantage Consulting (Landscape)" });
+            CmbPresets.Items.Add(new ComboBoxItem { Content = "BCS Systems & Technologies (Landscape)" });
             CmbPresets.Items.Add(new ComboBoxItem { Content = "Blank Canvas (Landscape 3.5×2.0\")" });
             CmbPresets.Items.Add(new ComboBoxItem { Content = "Blank Canvas (Portrait 2.0×3.5\")" });
 
@@ -359,8 +360,9 @@ namespace Calling_Card_Generator
             tmpl ??= CmbPresets.SelectedIndex switch
             {
                 0 => TemplateService.CreateVantageLandscapeTemplate(baseDir),
-                1 => TemplateService.CreateBlankTemplate(CardOrientation.Landscape),
-                2 => TemplateService.CreateBlankTemplate(CardOrientation.Portrait),
+                1 => TemplateService.CreateBcsLandscapeTemplate(baseDir),
+                2 => TemplateService.CreateBlankTemplate(CardOrientation.Landscape),
+                3 => TemplateService.CreateBlankTemplate(CardOrientation.Portrait),
                 _ => TemplateService.CreateVantageLandscapeTemplate(baseDir)
             };
 

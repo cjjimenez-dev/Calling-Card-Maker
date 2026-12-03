@@ -391,6 +391,308 @@ namespace Calling_Card_Generator.Services
             return template;
         }
 
+        public static CardTemplate CreateBcsLandscapeTemplate(string baseDir)
+        {
+            var template = new CardTemplate
+            {
+                Name = "BCS Systems & Technologies",
+                Orientation = CardOrientation.Landscape,
+                WidthInches = 3.5,
+                HeightInches = 2.0
+            };
+
+            string bcsLogoPath = Path.Combine(baseDir, "Assets", "bcs_logo.png");
+            string bcsLogoBase64 = File.Exists(bcsLogoPath) ? ImageFileToBase64(bcsLogoPath) : string.Empty;
+            string posiflexPath = Path.Combine(baseDir, "Assets", "logo_posiflex.png");
+            string posiflexBase64 = File.Exists(posiflexPath) ? ImageFileToBase64(posiflexPath) : string.Empty;
+
+            // =====================================================================
+            // FRONT SIDE: Modern Asymmetric Tech Split (White Left + Deep Navy Right)
+            // =====================================================================
+            template.Front.BackgroundColor = "#FFFFFF";
+
+            // Top Royal-Blue Accent Bar (left area)
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 0, Y = 0, Width = 220, Height = 4,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0033A0", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
+            });
+
+            // Vibrant Cyan Vertical Split Stripe
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 220, Y = 0, Width = 4, Height = 192,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0EA5E9", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
+            });
+
+            // Right Deep-Navy Tech Panel
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 224, Y = 0, Width = 112, Height = 192,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#071A52", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
+            });
+
+            // BCS Logo Top Left
+            if (!string.IsNullOrEmpty(bcsLogoBase64))
+            {
+                template.Front.Elements.Add(new ImageElement
+                {
+                    X = 14, Y = 12, Width = 58, Height = 31,
+                    ImageBase64 = bcsLogoBase64, ImagePath = bcsLogoPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 2
+                });
+            }
+
+            // Company Name & Tagline beside Logo
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 76, Y = 14, Width = 138, Height = 16,
+                Text = "Systems and Technologies Inc.",
+                FontFamily = "Segoe UI", FontSize = 7.8, IsBold = true,
+                TextColor = "#071A52", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 76, Y = 29, Width = 138, Height = 13,
+                Text = "A Leading System Solution Provider",
+                FontFamily = "Segoe UI", FontSize = 6.2, IsItalic = true,
+                TextColor = "#0284C7", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+
+            // Subtle Divider Line
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 14, Y = 48, Width = 196, Height = 1,
+                ShapeKind = ShapeType.Line,
+                StrokeColor = "#E2E8F0", StrokeThickness = 0.8, ZIndex = 1
+            });
+
+            // Editable Employee Name & Position
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 14, Y = 55, Width = 3, Height = 26, CornerRadius = 1.5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0EA5E9", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 2
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 22, Y = 54, Width = 188, Height = 16,
+                Text = "Employee Full Name",
+                FontFamily = "Segoe UI", FontSize = 10.5, IsBold = true,
+                TextColor = "#071A52", Alignment = TextAlignment.Left, ZIndex = 3
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 22, Y = 70, Width = 188, Height = 12,
+                Text = "Solutions Consultant",
+                FontFamily = "Segoe UI", FontSize = 7.2, IsBold = true,
+                TextColor = "#0284C7", Alignment = TextAlignment.Left, ZIndex = 3
+            });
+
+            // Contact Info Card (Soft Slate Tint)
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 14, Y = 89, Width = 196, Height = 90, CornerRadius = 5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#F8FAFC", StrokeColor = "#E2E8F0", StrokeThickness = 0.7, ZIndex = 1
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 20, Y = 94, Width = 186, Height = 82,
+                Text = "15 Linaw St., Sta. Mesa Heights\nQuezon City, Philippines\nTel: (+632) 448-5128 to 30 & 34\n       (+632) 732-7089 / 712-4568\nFax: (+632) 712-6446\nMob: +63 9XX XXX XXXX\nEmail: name@bcssti.com",
+                FontFamily = "Segoe UI", FontSize = 6.5,
+                TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 3
+            });
+
+            // Right Panel: White QR Card + SCAN ME + Website
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 246, Y = 40, Width = 68, Height = 68, CornerRadius = 6,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#FFFFFF", StrokeColor = "#38BDF8", StrokeThickness = 1.0, ZIndex = 2
+            });
+            template.Front.Elements.Add(new QrCodeElement
+            {
+                X = 252, Y = 46, Width = 56, Height = 56,
+                QrContent = "https://www.bcssti.com",
+                DarkColor = "#071A52", LightColor = "#FFFFFF", IncludeQuietZone = false, ZIndex = 3
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 236, Y = 115, Width = 88, Height = 14,
+                Text = "SCAN ME",
+                FontFamily = "Segoe UI", FontSize = 7.5, IsBold = true,
+                TextColor = "#38BDF8", Alignment = TextAlignment.Center, ZIndex = 3
+            });
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 254, Y = 132, Width = 52, Height = 1.5, CornerRadius = 0.75,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0EA5E9", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 3
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 230, Y = 140, Width = 100, Height = 15,
+                Text = "www.bcssti.com",
+                FontFamily = "Segoe UI", FontSize = 7.8, IsBold = true,
+                TextColor = "#FFFFFF", Alignment = TextAlignment.Center, ZIndex = 3
+            });
+
+            // =====================================================================
+            // BACK SIDE: Structured Solutions & Hardware Grid (No HansaWorld; +PAR, iVend, AutoCount, Posiflex)
+            // =====================================================================
+            template.Back.BackgroundColor = "#FFFFFF";
+
+            // Top Navy Header Bar + Cyan Underline
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 0, Y = 0, Width = 336, Height = 22,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#071A52", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
+            });
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 0, Y = 22, Width = 336, Height = 2.5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0EA5E9", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 12, Y = 5, Width = 312, Height = 13,
+                Text = "BCS SYSTEMS & TECHNOLOGIES INC.  •  SOLUTIONS & HARDWARE",
+                FontFamily = "Segoe UI", FontSize = 6.8, IsBold = true,
+                TextColor = "#FFFFFF", Alignment = TextAlignment.Center, ZIndex = 1
+            });
+
+            // Section 1: Software & Business Solutions Card
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 12, Y = 30, Width = 312, Height = 58, CornerRadius = 5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#F0F9FF", StrokeColor = "#BAE6FD", StrokeThickness = 0.8, ZIndex = 1
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 20, Y = 34, Width = 296, Height = 12,
+                Text = "SOFTWARE & ENTERPRISE SOLUTIONS",
+                FontFamily = "Segoe UI", FontSize = 6.2, IsBold = true,
+                TextColor = "#0369A1", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+
+            // Software Pills Row 1: MYOB | QnE | MY Enterprise | HRIS & Payroll
+            string[] row1Labels = { "MYOB\nAccounting & Retail", "QnE\nFinancial Solutions", "MY Enterprise\nRetail Software", "HRIS & Payroll\nSystem" };
+            for (int i = 0; i < 4; i++)
+            {
+                double px = 18 + i * 76;
+                template.Back.Elements.Add(new ShapeElement
+                {
+                    X = px, Y = 47, Width = 72, Height = 18, CornerRadius = 3,
+                    ShapeKind = ShapeType.Rectangle,
+                    FillColor = "#FFFFFF", StrokeColor = "#CBD5E1", StrokeThickness = 0.6, ZIndex = 2
+                });
+                template.Back.Elements.Add(new TextElement
+                {
+                    X = px + 2, Y = 48.5, Width = 68, Height = 16,
+                    Text = row1Labels[i],
+                    FontFamily = "Segoe UI", FontSize = 5.4, IsBold = true,
+                    TextColor = "#071A52", Alignment = TextAlignment.Center, ZIndex = 3
+                });
+            }
+
+            // Software Pills Row 2 (New Additions): PAR | iVend | AutoCount | POSIFLEX
+            string[] row2Labels = { "PAR", "iVend", "AutoCount" };
+            for (int i = 0; i < 3; i++)
+            {
+                double px = 18 + i * 76;
+                template.Back.Elements.Add(new ShapeElement
+                {
+                    X = px, Y = 68, Width = 72, Height = 16, CornerRadius = 3,
+                    ShapeKind = ShapeType.Rectangle,
+                    FillColor = "#071A52", StrokeColor = "#0EA5E9", StrokeThickness = 0.7, ZIndex = 2
+                });
+                template.Back.Elements.Add(new TextElement
+                {
+                    X = px + 2, Y = 71, Width = 68, Height = 12,
+                    Text = row2Labels[i],
+                    FontFamily = "Segoe UI", FontSize = 6.8, IsBold = true,
+                    TextColor = "#FFFFFF", Alignment = TextAlignment.Center, ZIndex = 3
+                });
+            }
+            // 4th pill in Row 2: POSIFLEX logo card
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 246, Y = 68, Width = 72, Height = 16, CornerRadius = 3,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#FFFFFF", StrokeColor = "#E60012", StrokeThickness = 0.7, ZIndex = 2
+            });
+            if (!string.IsNullOrEmpty(posiflexBase64))
+            {
+                template.Back.Elements.Add(new ImageElement
+                {
+                    X = 252, Y = 70, Width = 60, Height = 12,
+                    ImageBase64 = posiflexBase64, ImagePath = posiflexPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 3
+                });
+            }
+
+            // Section 2: Hardware, POS & Security Peripherals Card
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 12, Y = 93, Width = 312, Height = 68, CornerRadius = 5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#FFFFFF", StrokeColor = "#CBD5E1", StrokeThickness = 0.8, ZIndex = 1
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 20, Y = 97, Width = 296, Height = 12,
+                Text = "POS HARDWARE, PERIPHERALS & SECURITY",
+                FontFamily = "Segoe UI", FontSize = 6.2, IsBold = true,
+                TextColor = "#071A52", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 20, Y = 111, Width = 98, Height = 46,
+                Text = "• POS Units & Peripherals\n• Posiflex POS Terminals\n• All-in-One Mobile Solution\n• YOUJIE Barcode Scanners",
+                FontFamily = "Segoe UI", FontSize = 6.0,
+                TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 122, Y = 111, Width = 96, Height = 46,
+                Text = "• Barcode Printers\n• ID Card Printers\n• Price Verifiers\n• Wireless Paging Solutions",
+                FontFamily = "Segoe UI", FontSize = 6.0,
+                TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 222, Y = 111, Width = 98, Height = 46,
+                Text = "• CCTV & Surveillance\n• Biometric & ID Systems\n• POS Ribbons & Covers\n• Thermal & Receipt Paper",
+                FontFamily = "Segoe UI", FontSize = 6.0,
+                TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+
+            // Bottom Supplies Footer Bar
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 0, Y = 166, Width = 336, Height = 26,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#071A52", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 2
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 8, Y = 170, Width = 320, Height = 20,
+                Text = "COVER FOR POS, COMPUTER & OTHER MACHINES  •  CONTINUOUS & PRE-PRINTED FORMS\nPOS RIBBON  •  POS RECEIPT PAPERS  •  THERMAL PAPERS",
+                FontFamily = "Segoe UI", FontSize = 5.4, IsBold = true,
+                TextColor = "#E0F2FE", Alignment = TextAlignment.Center, ZIndex = 3
+            });
+
+            return template;
+        }
+
         public static CardTemplate CreateBlankTemplate(CardOrientation orientation = CardOrientation.Landscape)
         {
             double w = orientation == CardOrientation.Landscape ? 3.5 : 2.0;
