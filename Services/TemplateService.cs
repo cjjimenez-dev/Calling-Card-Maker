@@ -582,13 +582,13 @@ namespace Calling_Card_Generator.Services
                 TextColor = "#0369A1", Alignment = TextAlignment.Left, ZIndex = 2
             });
 
-            // Helper definitions for Row 1 (MYOB, QnE, MY Enterprise, MW HRIS)
+            // Helper definitions for Row 1 (MYOB, QnE, MY Enterprise, PAYROLL one)
             var row1Items = new (string File, double ImgW, double ImgH, string Caption)[]
             {
                 ("logo_myob.png", 38, 18, "Accounting & Retail"),
                 ("logo_qne.png", 34, 18, "Financial Solutions"),
                 ("logo_my_enterprise.png", 44, 18, "Retail Software"),
-                ("logo_mw_hris.png", 18, 18, "HRIS & Payroll")
+                ("logo_payroll1.png", 19, 19, "HRIS & Payroll")
             };
             for (int i = 0; i < row1Items.Length; i++)
             {
@@ -607,7 +607,7 @@ namespace Calling_Card_Generator.Services
                     template.Back.Elements.Add(new ImageElement
                     {
                         X = px + (72 - it.ImgW) / 2.0,
-                        Y = 44.5 + (18 - it.ImgH) / 2.0,
+                        Y = 44.0 + (18.5 - it.ImgH) / 2.0,
                         Width = it.ImgW,
                         Height = it.ImgH,
                         ImageBase64 = b64,
@@ -625,23 +625,24 @@ namespace Calling_Card_Generator.Services
                 });
             }
 
-            // Row 2 (New Additions with Crisp Brand Logos): PAR | iVend | AutoCount | POSIFLEX
-            var row2Items = new (string File, double ImgW, double ImgH, string BorderColor)[]
+            // Row 2 (5 Official Brand Logos): PAR | iVend | AutoCount | picoPOS | POSIFLEX
+            var row2Items = new (string File, double ImgW, double ImgH, string FillColor, string BorderColor)[]
             {
-                ("logo_par.png", 52, 15, "#0EA5E9"),
-                ("logo_ivend.png", 46, 19, "#0EA5E9"),
-                ("logo_autocount.png", 62, 13, "#0EA5E9"),
-                ("logo_posiflex.png", 62, 13, "#E60012")
+                ("logo_par.png", 53, 10, "#FFFFFF", "#0EA5E9"),
+                ("logo_ivend.png", 50, 20, "#144274", "#0EA5E9"),
+                ("logo_autocount.png", 31, 20, "#FFFFFF", "#0EA5E9"),
+                ("logo_picopos.png", 48, 18, "#FFFFFF", "#0EA5E9"),
+                ("logo_posiflex.png", 51, 11, "#FFFFFF", "#E60012")
             };
             for (int i = 0; i < row2Items.Length; i++)
             {
-                double px = 18 + i * 76;
+                double px = 18 + i * 60.75;
                 var it = row2Items[i];
                 template.Back.Elements.Add(new ShapeElement
                 {
-                    X = px, Y = 74, Width = 72, Height = 23, CornerRadius = 3,
+                    X = px, Y = 74, Width = 57, Height = 23, CornerRadius = 3,
                     ShapeKind = ShapeType.Rectangle,
-                    FillColor = "#FFFFFF", StrokeColor = it.BorderColor, StrokeThickness = 0.8, ZIndex = 2
+                    FillColor = it.FillColor, StrokeColor = it.BorderColor, StrokeThickness = 0.8, ZIndex = 2
                 });
                 string p = Path.Combine(baseDir, "Assets", it.File);
                 string b64 = File.Exists(p) ? ImageFileToBase64(p) : string.Empty;
@@ -649,7 +650,7 @@ namespace Calling_Card_Generator.Services
                 {
                     template.Back.Elements.Add(new ImageElement
                     {
-                        X = px + (72 - it.ImgW) / 2.0,
+                        X = px + (57 - it.ImgW) / 2.0,
                         Y = 74 + (23 - it.ImgH) / 2.0,
                         Width = it.ImgW,
                         Height = it.ImgH,
