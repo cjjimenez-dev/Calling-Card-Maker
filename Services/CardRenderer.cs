@@ -215,17 +215,50 @@ namespace Calling_Card_Generator.Services
             var bmp = GetBitmapFromBase64OrPath(elem.ImageBase64, elem.ImagePath);
             if (bmp == null) return;
 
-            var destRect = new Rect(elem.X, elem.Y, elem.Width, elem.Height);
-            if (elem.Opacity < 1.0)
+            var boundsRect = new Rect(elem.X, elem.Y, elem.Width, elem.Height);
+            Rect drawRect = boundsRect;
+            bool clipToBounds = false;
+
+            double imgW = bmp.PixelWidth > 0 ? bmp.PixelWidth : boundsRect.Width;
+            double imgH = bmp.PixelHeight > 0 ? bmp.PixelHeight : boundsRect.Height;
+
+            if (elem.Stretch == Stretch.Uniform && imgW > 0 && imgH > 0)
             {
-                dc.PushOpacity(elem.Opacity);
-                dc.DrawImage(bmp, destRect);
-                dc.Pop();
+                double scale = Math.Min(boundsRect.Width / imgW, boundsRect.Height / imgH);
+                double w = imgW * scale;
+                double h = imgH * scale;
+                drawRect = new Rect(
+                    boundsRect.X + (boundsRect.Width - w) / 2.0,
+                    boundsRect.Y + (boundsRect.Height - h) / 2.0,
+                    w, h);
             }
-            else
+            else if (elem.Stretch == Stretch.UniformToFill && imgW > 0 && imgH > 0)
             {
-                dc.DrawImage(bmp, destRect);
+                double scale = Math.Max(boundsRect.Width / imgW, boundsRect.Height / imgH);
+                double w = imgW * scale;
+                double h = imgH * scale;
+                drawRect = new Rect(
+                    boundsRect.X + (boundsRect.Width - w) / 2.0,
+                    boundsRect.Y + (boundsRect.Height - h) / 2.0,
+                    w, h);
+                clipToBounds = true;
             }
+            else if (elem.Stretch == Stretch.None && imgW > 0 && imgH > 0)
+            {
+                drawRect = new Rect(
+                    boundsRect.X + (boundsRect.Width - imgW) / 2.0,
+                    boundsRect.Y + (boundsRect.Height - imgH) / 2.0,
+                    imgW, imgH);
+                clipToBounds = true;
+            }
+
+            if (clipToBounds) dc.PushClip(new RectangleGeometry(boundsRect));
+            if (elem.Opacity < 1.0) dc.PushOpacity(elem.Opacity);
+
+            dc.DrawImage(bmp, drawRect);
+
+            if (elem.Opacity < 1.0) dc.Pop();
+            if (clipToBounds) dc.Pop();
         }
 
         private static void DrawShapeElement(DrawingContext dc, ShapeElement elem)

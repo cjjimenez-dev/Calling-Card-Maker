@@ -309,6 +309,17 @@ namespace Calling_Card_Generator
         {
             DesignerContainer.Visibility = Visibility.Collapsed;
             PrintQueueContainer.Visibility = Visibility.Visible;
+
+            // Keep single-card print queue synced with latest Designer edits
+            if (_template != null && _printQueue.Count == 1)
+            {
+                _printQueue[0].Template = _template.Clone();
+            }
+            else if (_template != null && _printQueue.Count == 0)
+            {
+                _printQueue.Add(new PrintQueueItem(_template.Clone()) { Quantity = 10 });
+            }
+
             RefreshSheetPreview();
         }
         #endregion

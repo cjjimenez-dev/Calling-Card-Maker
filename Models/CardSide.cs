@@ -38,7 +38,12 @@ namespace Calling_Card_Generator.Models
 
             foreach (var el in this.Elements)
             {
-                side.Elements.Add(el.Clone());
+                var cloned = el.Clone();
+                // Preserve exact coordinates and layer order when cloning a full card side
+                cloned.X = el.X;
+                cloned.Y = el.Y;
+                cloned.ZIndex = el.ZIndex;
+                side.Elements.Add(cloned);
             }
 
             return side;
