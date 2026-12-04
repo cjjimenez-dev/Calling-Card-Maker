@@ -827,134 +827,76 @@ namespace Calling_Card_Generator.Services
                 TextColor = "#FFFFFF", Alignment = TextAlignment.Left, ZIndex = 2
             });
 
-            // Left Side: Employee Name & Direct Contact
+            // Left Side: Employee Name & Direct Contact (Clean & Spacious)
             template.Front.Elements.Add(new ShapeElement
             {
-                X = 14, Y = 46, Width = 3, Height = 36, CornerRadius = 1.5,
+                X = 14, Y = 60, Width = 3, Height = 54, CornerRadius = 1.5,
                 ShapeKind = ShapeType.Rectangle,
                 FillColor = "#0F2C7E", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 2
             });
             template.Front.Elements.Add(new TextElement
             {
-                X = 22, Y = 45, Width = 142, Height = 17,
+                X = 22, Y = 58, Width = 138, Height = 18,
                 Text = "HANZEL PEREZ",
-                FontFamily = "Segoe UI", FontSize = 11.0, IsBold = true,
+                FontFamily = "Segoe UI", FontSize = 11.5, IsBold = true,
                 TextColor = "#0F2C7E", Alignment = TextAlignment.Left, ZIndex = 2
             });
             template.Front.Elements.Add(new TextElement
             {
-                X = 22, Y = 64, Width = 142, Height = 34,
+                X = 22, Y = 79, Width = 138, Height = 44,
                 Text = "Tel. No.: (+632) 448 51 33\nEmail: purchasing@hmopi.net\nWebsite: www.hmopi.net",
-                FontFamily = "Segoe UI", FontSize = 6.7,
+                FontFamily = "Segoe UI", FontSize = 6.9,
                 TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
             });
 
             // Right Side: Soft Tinted Office Card (Manila & Cebu Offices)
             template.Front.Elements.Add(new ShapeElement
             {
-                X = 170, Y = 38, Width = 154, Height = 100, CornerRadius = 5,
+                X = 166, Y = 44, Width = 156, Height = 128, CornerRadius = 5,
                 ShapeKind = ShapeType.Rectangle,
                 FillColor = "#F8FAFC", StrokeColor = "#CBD5E1", StrokeThickness = 0.7, ZIndex = 1
             });
             template.Front.Elements.Add(new TextElement
             {
-                X = 176, Y = 42, Width = 142, Height = 11,
+                X = 172, Y = 51, Width = 144, Height = 12,
                 Text = "MANILA OFFICE",
-                FontFamily = "Segoe UI", FontSize = 6.3, IsBold = true,
+                FontFamily = "Segoe UI", FontSize = 6.8, IsBold = true,
                 TextColor = "#0F2C7E", Alignment = TextAlignment.Center, ZIndex = 2
             });
             template.Front.Elements.Add(new TextElement
             {
-                X = 174, Y = 53, Width = 146, Height = 48,
+                X = 170, Y = 64, Width = 148, Height = 54,
                 Text = "13 Linaw St. Sta. Mesa Heights,\nQuezon City, Philippines\nTel. No.: (+632) 4485128 to 30\n(+632) 712 4568; (+632) 712 2632\nFax No.: (632) 712 6446",
-                FontFamily = "Segoe UI", FontSize = 5.6,
+                FontFamily = "Segoe UI", FontSize = 6.0,
                 TextColor = "#334155", Alignment = TextAlignment.Center, ZIndex = 2
             });
             template.Front.Elements.Add(new ShapeElement
             {
-                X = 184, Y = 103, Width = 126, Height = 1,
-                ShapeKind = ShapeType.Line,
-                StrokeColor = "#CBD5E1", StrokeThickness = 0.6, ZIndex = 2
-            });
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 176, Y = 106, Width = 142, Height = 11,
-                Text = "CEBU OFFICE",
-                FontFamily = "Segoe UI", FontSize = 6.3, IsBold = true,
-                TextColor = "#0F2C7E", Alignment = TextAlignment.Center, ZIndex = 2
-            });
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 174, Y = 117, Width = 146, Height = 20,
-                Text = "Tel. Nos.: +63 (032) 266 7279\n+63 (032) 266 732",
-                FontFamily = "Segoe UI", FontSize = 5.6,
-                TextColor = "#334155", Alignment = TextAlignment.Center, ZIndex = 2
-            });
-
-            // Bottom Divider + 3-Column Brand Partner Strip
-            template.Front.Elements.Add(new ShapeElement
-            {
-                X = 12, Y = 144, Width = 312, Height = 1,
-                ShapeKind = ShapeType.Line,
-                StrokeColor = "#0F2C7E", StrokeThickness = 0.9, ZIndex = 2
-            });
-
-            // Col 1: POSIFLEX
-            if (!string.IsNullOrEmpty(posiflexBase64))
-            {
-                template.Front.Elements.Add(new ImageElement
-                {
-                    X = 16, Y = 151, Width = 78, Height = 16,
-                    ImageBase64 = posiflexBase64, ImagePath = posiflexPath,
-                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 2
-                });
-            }
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 12, Y = 169, Width = 88, Height = 16,
-                Text = "POS TERMINAL & ACCESSORIES",
-                FontFamily = "Segoe UI", FontSize = 4.6, IsBold = true,
-                TextColor = "#DC2626", Alignment = TextAlignment.Center, ZIndex = 2
-            });
-
-            // Col 2: Philippines Authorized Distributor - Buzzer & Paging System
-            template.Front.Elements.Add(new ShapeElement
-            {
-                X = 106, Y = 149, Width = 106, Height = 36, CornerRadius = 4,
+                X = 184, Y = 122, Width = 120, Height = 0.8,
                 ShapeKind = ShapeType.Rectangle,
-                FillColor = "#EFF6FF", StrokeColor = "#BFDBFE", StrokeThickness = 0.6, ZIndex = 1
+                FillColor = "#CBD5E1", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 2
             });
             template.Front.Elements.Add(new TextElement
             {
-                X = 108, Y = 152, Width = 102, Height = 11,
-                Text = "Philippines Authorized Distributor:",
-                FontFamily = "Segoe UI", FontSize = 4.8, IsBold = true,
-                TextColor = "#1E40AF", Alignment = TextAlignment.Center, ZIndex = 2
-            });
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 108, Y = 164, Width = 102, Height = 18,
-                Text = "Wireless Buzzer &\nPaging System",
-                FontFamily = "Segoe UI", FontSize = 6.2, IsBold = true,
+                X = 172, Y = 128, Width = 144, Height = 12,
+                Text = "CEBU OFFICE",
+                FontFamily = "Segoe UI", FontSize = 6.8, IsBold = true,
                 TextColor = "#0F2C7E", Alignment = TextAlignment.Center, ZIndex = 2
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 170, Y = 141, Width = 148, Height = 24,
+                Text = "Tel. Nos.: +63 (032) 266 7279\n+63 (032) 266 732",
+                FontFamily = "Segoe UI", FontSize = 6.0,
+                TextColor = "#334155", Alignment = TextAlignment.Center, ZIndex = 2
             });
 
-            // Col 3: Prestige®
-            if (!string.IsNullOrEmpty(prestigeBase64))
+            // Clean Bottom Royal-Blue Accent Trim
+            template.Front.Elements.Add(new ShapeElement
             {
-                template.Front.Elements.Add(new ImageElement
-                {
-                    X = 240, Y = 147, Width = 58, Height = 23,
-                    ImageBase64 = prestigeBase64, ImagePath = prestigePath,
-                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 2
-                });
-            }
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 216, Y = 171, Width = 108, Height = 17,
-                Text = "WOOD FLOORING, OFFICE FURNITURE,\nMODULAR PARTITION, BLINDS & STATIONERY",
-                FontFamily = "Segoe UI", FontSize = 4.1, IsBold = true,
-                TextColor = "#0F2C7E", Alignment = TextAlignment.Center, ZIndex = 2
+                X = 0, Y = 188, Width = 336, Height = 4,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0F2C7E", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 2
             });
 
             // =====================================================================
