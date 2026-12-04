@@ -143,6 +143,17 @@ namespace Calling_Card_Generator
                 throw new Exception("BCS PNG export failed!");
             Console.WriteLine($"OK (Front: {new FileInfo(bcsFrontPng).Length} bytes, Back: {new FileInfo(bcsBackPng).Length} bytes)");
 
+            // 7. Heritage Template Test
+            Console.Write("[TEST 8] Generating & rendering Heritage Multi-Office Products template at 300 DPI... ");
+            var heritage = TemplateService.CreateHeritageLandscapeTemplate(baseDir);
+            string heritageFrontPng = Path.Combine(testDir, "heritage_front_300dpi.png");
+            string heritageBackPng = Path.Combine(testDir, "heritage_back_300dpi.png");
+            CardRenderer.ExportToPng(heritage.Front, heritage.WidthWpf, heritage.HeightWpf, heritageFrontPng, 300.0);
+            CardRenderer.ExportToPng(heritage.Back, heritage.WidthWpf, heritage.HeightWpf, heritageBackPng, 300.0);
+            if (!File.Exists(heritageFrontPng) || !File.Exists(heritageBackPng))
+                throw new Exception("Heritage PNG export failed!");
+            Console.WriteLine($"OK (Front: {new FileInfo(heritageFrontPng).Length} bytes, Back: {new FileInfo(heritageBackPng).Length} bytes)");
+
             Console.WriteLine("==================================================");
             Console.WriteLine("   ALL TESTS PASSED SUCCESSFULLY! (100% READY)");
             Console.WriteLine("==================================================");

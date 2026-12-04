@@ -716,6 +716,358 @@ namespace Calling_Card_Generator.Services
             return template;
         }
 
+        public static CardTemplate CreateHeritageLandscapeTemplate(string baseDir)
+        {
+            var template = new CardTemplate
+            {
+                Name = "Heritage Multi-Office Products",
+                Orientation = CardOrientation.Landscape,
+                WidthInches = 3.5,
+                HeightInches = 2.0
+            };
+
+            string emblemPath = Path.Combine(baseDir, "Assets", "heritage_emblem.png");
+            string emblemBase64 = File.Exists(emblemPath) ? ImageFileToBase64(emblemPath) : string.Empty;
+            string posiflexPath = Path.Combine(baseDir, "Assets", "logo_posiflex.png");
+            string posiflexBase64 = File.Exists(posiflexPath) ? ImageFileToBase64(posiflexPath) : string.Empty;
+            string prestigePath = Path.Combine(baseDir, "Assets", "logo_prestige.png");
+            string prestigeBase64 = File.Exists(prestigePath) ? ImageFileToBase64(prestigePath) : string.Empty;
+
+            // =====================================================================
+            // FRONT SIDE: Royal-Blue Heritage Banner + Two-Column Info + Partner Strip
+            // =====================================================================
+            template.Front.BackgroundColor = "#FFFFFF";
+
+            // Top Royal-Blue Banner + Bright Blue Accent Line
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 0, Y = 0, Width = 336, Height = 30,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0F2C7E", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
+            });
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 0, Y = 30, Width = 336, Height = 2.5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#3B82F6", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
+            });
+
+            // Circular "H" Emblem overlapping Banner Left
+            if (!string.IsNullOrEmpty(emblemBase64))
+            {
+                template.Front.Elements.Add(new ImageElement
+                {
+                    X = 12, Y = 3, Width = 34, Height = 34,
+                    ImageBase64 = emblemBase64, ImagePath = emblemPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 3
+                });
+            }
+
+            // Company Name in Banner
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 52, Y = 7, Width = 274, Height = 20,
+                Text = "Heritage Multi-Office Products, Inc.",
+                FontFamily = "Georgia", FontSize = 11.2, IsBold = true, IsItalic = true,
+                TextColor = "#FFFFFF", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+
+            // Left Side: Employee Name & Direct Contact
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 14, Y = 46, Width = 3, Height = 36, CornerRadius = 1.5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0F2C7E", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 2
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 22, Y = 45, Width = 142, Height = 17,
+                Text = "HANZEL PEREZ",
+                FontFamily = "Segoe UI", FontSize = 11.0, IsBold = true,
+                TextColor = "#0F2C7E", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 22, Y = 64, Width = 142, Height = 34,
+                Text = "Tel. No.: (+632) 448 51 33\nEmail: purchasing@hmopi.net\nWebsite: www.hmopi.net",
+                FontFamily = "Segoe UI", FontSize = 6.7,
+                TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+
+            // Right Side: Soft Tinted Office Card (Manila & Cebu Offices)
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 170, Y = 38, Width = 154, Height = 100, CornerRadius = 5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#F8FAFC", StrokeColor = "#CBD5E1", StrokeThickness = 0.7, ZIndex = 1
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 176, Y = 42, Width = 142, Height = 11,
+                Text = "MANILA OFFICE",
+                FontFamily = "Segoe UI", FontSize = 6.3, IsBold = true,
+                TextColor = "#0F2C7E", Alignment = TextAlignment.Center, ZIndex = 2
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 174, Y = 53, Width = 146, Height = 48,
+                Text = "13 Linaw St. Sta. Mesa Heights,\nQuezon City, Philippines\nTel. No.: (+632) 4485128 to 30\n(+632) 712 4568; (+632) 712 2632\nFax No.: (632) 712 6446",
+                FontFamily = "Segoe UI", FontSize = 5.6,
+                TextColor = "#334155", Alignment = TextAlignment.Center, ZIndex = 2
+            });
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 184, Y = 103, Width = 126, Height = 1,
+                ShapeKind = ShapeType.Line,
+                StrokeColor = "#CBD5E1", StrokeThickness = 0.6, ZIndex = 2
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 176, Y = 106, Width = 142, Height = 11,
+                Text = "CEBU OFFICE",
+                FontFamily = "Segoe UI", FontSize = 6.3, IsBold = true,
+                TextColor = "#0F2C7E", Alignment = TextAlignment.Center, ZIndex = 2
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 174, Y = 117, Width = 146, Height = 20,
+                Text = "Tel. Nos.: +63 (032) 266 7279\n+63 (032) 266 732",
+                FontFamily = "Segoe UI", FontSize = 5.6,
+                TextColor = "#334155", Alignment = TextAlignment.Center, ZIndex = 2
+            });
+
+            // Bottom Divider + 3-Column Brand Partner Strip
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 12, Y = 144, Width = 312, Height = 1,
+                ShapeKind = ShapeType.Line,
+                StrokeColor = "#0F2C7E", StrokeThickness = 0.9, ZIndex = 2
+            });
+
+            // Col 1: POSIFLEX
+            if (!string.IsNullOrEmpty(posiflexBase64))
+            {
+                template.Front.Elements.Add(new ImageElement
+                {
+                    X = 16, Y = 151, Width = 78, Height = 16,
+                    ImageBase64 = posiflexBase64, ImagePath = posiflexPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 2
+                });
+            }
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 12, Y = 169, Width = 88, Height = 16,
+                Text = "POS TERMINAL & ACCESSORIES",
+                FontFamily = "Segoe UI", FontSize = 4.6, IsBold = true,
+                TextColor = "#DC2626", Alignment = TextAlignment.Center, ZIndex = 2
+            });
+
+            // Col 2: Philippines Authorized Distributor - Buzzer & Paging System
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 106, Y = 149, Width = 106, Height = 36, CornerRadius = 4,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#EFF6FF", StrokeColor = "#BFDBFE", StrokeThickness = 0.6, ZIndex = 1
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 108, Y = 152, Width = 102, Height = 11,
+                Text = "Philippines Authorized Distributor:",
+                FontFamily = "Segoe UI", FontSize = 4.8, IsBold = true,
+                TextColor = "#1E40AF", Alignment = TextAlignment.Center, ZIndex = 2
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 108, Y = 164, Width = 102, Height = 18,
+                Text = "Wireless Buzzer &\nPaging System",
+                FontFamily = "Segoe UI", FontSize = 6.2, IsBold = true,
+                TextColor = "#0F2C7E", Alignment = TextAlignment.Center, ZIndex = 2
+            });
+
+            // Col 3: Prestige®
+            if (!string.IsNullOrEmpty(prestigeBase64))
+            {
+                template.Front.Elements.Add(new ImageElement
+                {
+                    X = 240, Y = 147, Width = 58, Height = 23,
+                    ImageBase64 = prestigeBase64, ImagePath = prestigePath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 2
+                });
+            }
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 216, Y = 171, Width = 108, Height = 17,
+                Text = "WOOD FLOORING, OFFICE FURNITURE,\nMODULAR PARTITION, BLINDS & STATIONERY",
+                FontFamily = "Segoe UI", FontSize = 4.1, IsBold = true,
+                TextColor = "#0F2C7E", Alignment = TextAlignment.Center, ZIndex = 2
+            });
+
+            // =====================================================================
+            // BACK SIDE: Clean Corporate Showcase + QR Code for www.hmopi.net
+            // =====================================================================
+            template.Back.BackgroundColor = "#FFFFFF";
+
+            // Top & Bottom Royal-Blue Accent Bars
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 0, Y = 0, Width = 336, Height = 5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0F2C7E", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
+            });
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 0, Y = 5, Width = 336, Height = 2,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#3B82F6", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
+            });
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 0, Y = 187, Width = 336, Height = 5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0F2C7E", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
+            });
+
+            // Centered Heritage Emblem + Company Name
+            if (!string.IsNullOrEmpty(emblemBase64))
+            {
+                template.Back.Elements.Add(new ImageElement
+                {
+                    X = 34, Y = 14, Width = 36, Height = 36,
+                    ImageBase64 = emblemBase64, ImagePath = emblemPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 2
+                });
+            }
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 76, Y = 18, Width = 240, Height = 18,
+                Text = "Heritage Multi-Office Products, Inc.",
+                FontFamily = "Georgia", FontSize = 11.0, IsBold = true, IsItalic = true,
+                TextColor = "#0F2C7E", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 76, Y = 36, Width = 240, Height = 13,
+                Text = "POS Systems  •  Paging Solutions  •  Office Interiors & Supplies",
+                FontFamily = "Segoe UI", FontSize = 6.5, IsBold = true,
+                TextColor = "#3B82F6", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+
+            // Left Showcase Cards (POSIFLEX, Prestige, Paging)
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 14, Y = 58, Width = 224, Height = 118, CornerRadius = 6,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#F8FAFC", StrokeColor = "#CBD5E1", StrokeThickness = 0.8, ZIndex = 1
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 22, Y = 63, Width = 208, Height = 12,
+                Text = "FEATURED BRANDS & SOLUTIONS",
+                FontFamily = "Segoe UI", FontSize = 6.2, IsBold = true,
+                TextColor = "#0F2C7E", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+
+            // Card 1: POSIFLEX
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 20, Y = 78, Width = 102, Height = 44, CornerRadius = 4,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#FFFFFF", StrokeColor = "#E60012", StrokeThickness = 0.9, ZIndex = 2
+            });
+            if (!string.IsNullOrEmpty(posiflexBase64))
+            {
+                template.Back.Elements.Add(new ImageElement
+                {
+                    X = 28, Y = 85, Width = 86, Height = 18,
+                    ImageBase64 = posiflexBase64, ImagePath = posiflexPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 3
+                });
+            }
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 22, Y = 107, Width = 98, Height = 12,
+                Text = "POS Terminal & Accessories",
+                FontFamily = "Segoe UI", FontSize = 5.4, IsBold = true,
+                TextColor = "#475569", Alignment = TextAlignment.Center, ZIndex = 3
+            });
+
+            // Card 2: Prestige®
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 130, Y = 78, Width = 102, Height = 44, CornerRadius = 4,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#FFFFFF", StrokeColor = "#0F2C7E", StrokeThickness = 0.9, ZIndex = 2
+            });
+            if (!string.IsNullOrEmpty(prestigeBase64))
+            {
+                template.Back.Elements.Add(new ImageElement
+                {
+                    X = 148, Y = 81, Width = 66, Height = 26,
+                    ImageBase64 = prestigeBase64, ImagePath = prestigePath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 3
+                });
+            }
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 132, Y = 108, Width = 98, Height = 12,
+                Text = "Flooring, Furniture & Blinds",
+                FontFamily = "Segoe UI", FontSize = 5.4, IsBold = true,
+                TextColor = "#475569", Alignment = TextAlignment.Center, ZIndex = 3
+            });
+
+            // Card 3: Wireless Buzzer & Paging System (Full width below)
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 20, Y = 128, Width = 212, Height = 40, CornerRadius = 4,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0F2C7E", StrokeColor = "#3B82F6", StrokeThickness = 0.8, ZIndex = 2
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 26, Y = 133, Width = 200, Height = 12,
+                Text = "PHILIPPINES AUTHORIZED DISTRIBUTOR",
+                FontFamily = "Segoe UI", FontSize = 5.4, IsBold = true,
+                TextColor = "#93C5FD", Alignment = TextAlignment.Center, ZIndex = 3
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 26, Y = 146, Width = 200, Height = 16,
+                Text = "Wireless Buzzer & Paging Systems  •  Office Modular Partitions",
+                FontFamily = "Segoe UI", FontSize = 6.2, IsBold = true,
+                TextColor = "#FFFFFF", Alignment = TextAlignment.Center, ZIndex = 3
+            });
+
+            // Right QR Card
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 246, Y = 58, Width = 76, Height = 118, CornerRadius = 6,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#EFF6FF", StrokeColor = "#BFDBFE", StrokeThickness = 0.8, ZIndex = 1
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 248, Y = 66, Width = 72, Height = 12,
+                Text = "SCAN TO VISIT",
+                FontFamily = "Segoe UI", FontSize = 5.8, IsBold = true,
+                TextColor = "#2563EB", Alignment = TextAlignment.Center, ZIndex = 2
+            });
+            template.Back.Elements.Add(new QrCodeElement
+            {
+                X = 256, Y = 82, Width = 56, Height = 56,
+                QrContent = "https://www.hmopi.net",
+                DarkColor = "#0F2C7E", LightColor = "#FFFFFF", IncludeQuietZone = false, ZIndex = 3
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 246, Y = 146, Width = 76, Height = 16,
+                Text = "www.hmopi.net",
+                FontFamily = "Segoe UI", FontSize = 7.4, IsBold = true,
+                TextColor = "#0F2C7E", Alignment = TextAlignment.Center, ZIndex = 3
+            });
+
+            return template;
+        }
+
         public static CardTemplate CreateBlankTemplate(CardOrientation orientation = CardOrientation.Landscape)
         {
             double w = orientation == CardOrientation.Landscape ? 3.5 : 2.0;
