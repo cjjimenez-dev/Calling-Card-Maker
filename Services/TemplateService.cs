@@ -507,38 +507,72 @@ namespace Calling_Card_Generator.Services
                 TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 3
             });
 
-            // Right Panel: White QR Card + SCAN ME + Website
+            // Right Panel: Modern Corporate Tech Showcase (Geometric accents + BCS Badge + Key Pillars)
             template.Front.Elements.Add(new ShapeElement
             {
-                X = 246, Y = 40, Width = 68, Height = 68, CornerRadius = 6,
+                X = 286, Y = -18, Width = 70, Height = 70,
+                ShapeKind = ShapeType.Ellipse,
+                FillColor = "#0F2B70", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 1
+            });
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 228, Y = 152, Width = 58, Height = 58,
+                ShapeKind = ShapeType.Ellipse,
+                FillColor = "#0F2B70", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 1
+            });
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 240, Y = 26, Width = 80, Height = 46, CornerRadius = 6,
                 ShapeKind = ShapeType.Rectangle,
                 FillColor = "#FFFFFF", StrokeColor = "#38BDF8", StrokeThickness = 1.0, ZIndex = 2
             });
-            template.Front.Elements.Add(new QrCodeElement
+            if (!string.IsNullOrEmpty(bcsLogoBase64))
             {
-                X = 252, Y = 46, Width = 56, Height = 56,
-                QrContent = "https://www.bcssti.com",
-                DarkColor = "#071A52", LightColor = "#FFFFFF", IncludeQuietZone = false, ZIndex = 3
-            });
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 236, Y = 115, Width = 88, Height = 14,
-                Text = "SCAN ME",
-                FontFamily = "Segoe UI", FontSize = 7.5, IsBold = true,
-                TextColor = "#38BDF8", Alignment = TextAlignment.Center, ZIndex = 3
-            });
+                template.Front.Elements.Add(new ImageElement
+                {
+                    X = 249, Y = 33, Width = 62, Height = 32,
+                    ImageBase64 = bcsLogoBase64, ImagePath = bcsLogoPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 3
+                });
+            }
             template.Front.Elements.Add(new ShapeElement
             {
-                X = 254, Y = 132, Width = 52, Height = 1.5, CornerRadius = 0.75,
+                X = 256, Y = 81, Width = 48, Height = 2, CornerRadius = 1,
                 ShapeKind = ShapeType.Rectangle,
                 FillColor = "#0EA5E9", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 3
             });
             template.Front.Elements.Add(new TextElement
             {
-                X = 230, Y = 140, Width = 100, Height = 15,
+                X = 230, Y = 89, Width = 100, Height = 13,
+                Text = "TOTAL IT SOLUTIONS",
+                FontFamily = "Segoe UI", FontSize = 6.2, IsBold = true,
+                TextColor = "#38BDF8", Alignment = TextAlignment.Center, ZIndex = 3
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 230, Y = 105, Width = 100, Height = 42,
+                Text = "ERP & Accounting\nRetail & F&B POS\nHardware & Security\nHRIS & Payroll",
+                FontFamily = "Segoe UI", FontSize = 6.2,
+                TextColor = "#E0F2FE", Alignment = TextAlignment.Center, ZIndex = 3
+            });
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 250, Y = 152, Width = 60, Height = 1,
+                ShapeKind = ShapeType.Line,
+                StrokeColor = "#1E40AF", StrokeThickness = 0.8, ZIndex = 3
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 230, Y = 158, Width = 100, Height = 15,
                 Text = "www.bcssti.com",
-                FontFamily = "Segoe UI", FontSize = 7.8, IsBold = true,
+                FontFamily = "Segoe UI", FontSize = 7.6, IsBold = true,
                 TextColor = "#FFFFFF", Alignment = TextAlignment.Center, ZIndex = 3
+            });
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 254, Y = 175, Width = 52, Height = 2, CornerRadius = 1,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#0EA5E9", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 3
             });
 
             // =====================================================================
@@ -661,16 +695,16 @@ namespace Calling_Card_Generator.Services
                 }
             }
 
-            // Section 2: Hardware, POS & Security Peripherals Card
+            // Section 2: Hardware, POS & Security Peripherals Card (Left) + QR Code Card (Right)
             template.Back.Elements.Add(new ShapeElement
             {
-                X = 12, Y = 106, Width = 312, Height = 56, CornerRadius = 5,
+                X = 12, Y = 106, Width = 244, Height = 56, CornerRadius = 5,
                 ShapeKind = ShapeType.Rectangle,
                 FillColor = "#FFFFFF", StrokeColor = "#CBD5E1", StrokeThickness = 0.8, ZIndex = 1
             });
             template.Back.Elements.Add(new TextElement
             {
-                X = 20, Y = 109, Width = 296, Height = 11,
+                X = 19, Y = 109, Width = 230, Height = 11,
                 Text = "POS HARDWARE, PERIPHERALS & SECURITY",
                 FontFamily = "Segoe UI", FontSize = 6.0, IsBold = true,
                 TextColor = "#071A52", Alignment = TextAlignment.Left, ZIndex = 2
@@ -678,24 +712,45 @@ namespace Calling_Card_Generator.Services
 
             template.Back.Elements.Add(new TextElement
             {
-                X = 20, Y = 121, Width = 98, Height = 39,
-                Text = "• POS Units & Peripherals\n• Posiflex POS Terminals\n• All-in-One Mobile Solution\n• YOUJIE Barcode Scanners",
-                FontFamily = "Segoe UI", FontSize = 5.7,
+                X = 19, Y = 121, Width = 116, Height = 39,
+                Text = "• POS Units & Posiflex Terminals\n• All-in-One Mobile Solution\n• YOUJIE Barcode Scanners\n• Barcode & ID Card Printers",
+                FontFamily = "Segoe UI", FontSize = 5.6,
                 TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
             });
             template.Back.Elements.Add(new TextElement
             {
-                X = 122, Y = 121, Width = 96, Height = 39,
-                Text = "• Barcode Printers\n• ID Card Printers\n• Price Verifiers\n• Wireless Paging Solutions",
-                FontFamily = "Segoe UI", FontSize = 5.7,
+                X = 137, Y = 121, Width = 116, Height = 39,
+                Text = "• Price Verifiers & Paging\n• CCTV & Surveillance Systems\n• Biometric & ID Systems\n• Ribbons, Covers & Thermal Paper",
+                FontFamily = "Segoe UI", FontSize = 5.6,
                 TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
+            });
+
+            // Right QR Code Card on Back Side
+            template.Back.Elements.Add(new ShapeElement
+            {
+                X = 262, Y = 106, Width = 62, Height = 56, CornerRadius = 5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#F0F9FF", StrokeColor = "#0EA5E9", StrokeThickness = 0.9, ZIndex = 1
             });
             template.Back.Elements.Add(new TextElement
             {
-                X = 222, Y = 121, Width = 98, Height = 39,
-                Text = "• CCTV & Surveillance\n• Biometric & ID Systems\n• POS Ribbons & Covers\n• Thermal & Receipt Paper",
-                FontFamily = "Segoe UI", FontSize = 5.7,
-                TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
+                X = 264, Y = 108, Width = 58, Height = 9,
+                Text = "SCAN ME",
+                FontFamily = "Segoe UI", FontSize = 5.2, IsBold = true,
+                TextColor = "#0369A1", Alignment = TextAlignment.Center, ZIndex = 2
+            });
+            template.Back.Elements.Add(new QrCodeElement
+            {
+                X = 275, Y = 117, Width = 36, Height = 36,
+                QrContent = "https://www.bcssti.com",
+                DarkColor = "#071A52", LightColor = "#FFFFFF", IncludeQuietZone = false, ZIndex = 3
+            });
+            template.Back.Elements.Add(new TextElement
+            {
+                X = 263, Y = 153.5, Width = 60, Height = 8,
+                Text = "www.bcssti.com",
+                FontFamily = "Segoe UI", FontSize = 4.9, IsBold = true,
+                TextColor = "#071A52", Alignment = TextAlignment.Center, ZIndex = 2
             });
 
             // Bottom Supplies Footer Bar
