@@ -783,120 +783,121 @@ namespace Calling_Card_Generator.Services
 
             string emblemPath = Path.Combine(baseDir, "Assets", "heritage_emblem.png");
             string emblemBase64 = File.Exists(emblemPath) ? ImageFileToBase64(emblemPath) : string.Empty;
+            string buildingPath = Path.Combine(baseDir, "Assets", "building_heritage.png");
+            string buildingBase64 = File.Exists(buildingPath) ? ImageFileToBase64(buildingPath) : string.Empty;
             string posiflexPath = Path.Combine(baseDir, "Assets", "logo_posiflex.png");
             string posiflexBase64 = File.Exists(posiflexPath) ? ImageFileToBase64(posiflexPath) : string.Empty;
             string prestigePath = Path.Combine(baseDir, "Assets", "logo_prestige.png");
             string prestigeBase64 = File.Exists(prestigePath) ? ImageFileToBase64(prestigePath) : string.Empty;
 
             // =====================================================================
-            // FRONT SIDE: Royal-Blue Heritage Banner + Two-Column Info + Partner Strip
+            // FRONT SIDE: Vantage-Style Modern Corporate Front with Heritage Building
             // =====================================================================
             template.Front.BackgroundColor = "#FFFFFF";
 
-            // Top Royal-Blue Banner + Bright Blue Accent Line
+            // Lively Top Dual-Tone Accent Bar (Matches Vantage style)
             template.Front.Elements.Add(new ShapeElement
             {
-                X = 0, Y = 0, Width = 336, Height = 30,
+                X = 0, Y = 0, Width = 336, Height = 4,
                 ShapeKind = ShapeType.Rectangle,
                 FillColor = "#0F2C7E", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
             });
             template.Front.Elements.Add(new ShapeElement
             {
-                X = 0, Y = 30, Width = 336, Height = 2.5,
+                X = 0, Y = 4, Width = 210, Height = 2,
                 ShapeKind = ShapeType.Rectangle,
-                FillColor = "#3B82F6", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
-            });
-
-            // Circular "H" Emblem overlapping Banner Left
-            if (!string.IsNullOrEmpty(emblemBase64))
-            {
-                template.Front.Elements.Add(new ImageElement
-                {
-                    X = 12, Y = 3, Width = 34, Height = 34,
-                    ImageBase64 = emblemBase64, ImagePath = emblemPath,
-                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 3
-                });
-            }
-
-            // Company Name in Banner
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 52, Y = 7, Width = 274, Height = 20,
-                Text = "Heritage Multi-Office Products, Inc.",
-                FontFamily = "Georgia", FontSize = 11.2, IsBold = true, IsItalic = true,
-                TextColor = "#FFFFFF", Alignment = TextAlignment.Left, ZIndex = 2
-            });
-
-            // Left Side: Employee Name & Direct Contact (Clean & Spacious)
-            template.Front.Elements.Add(new ShapeElement
-            {
-                X = 14, Y = 60, Width = 3, Height = 54, CornerRadius = 1.5,
-                ShapeKind = ShapeType.Rectangle,
-                FillColor = "#0F2C7E", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 2
-            });
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 22, Y = 58, Width = 138, Height = 18,
-                Text = "HANZEL PEREZ",
-                FontFamily = "Segoe UI", FontSize = 11.5, IsBold = true,
-                TextColor = "#0F2C7E", Alignment = TextAlignment.Left, ZIndex = 2
-            });
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 22, Y = 79, Width = 138, Height = 44,
-                Text = "Tel. No.: (+632) 448 51 33\nEmail: purchasing@hmopi.net\nWebsite: www.hmopi.net",
-                FontFamily = "Segoe UI", FontSize = 6.9,
-                TextColor = "#1E293B", Alignment = TextAlignment.Left, ZIndex = 2
-            });
-
-            // Right Side: Soft Tinted Office Card (Manila & Cebu Offices)
-            template.Front.Elements.Add(new ShapeElement
-            {
-                X = 166, Y = 44, Width = 156, Height = 128, CornerRadius = 5,
-                ShapeKind = ShapeType.Rectangle,
-                FillColor = "#F8FAFC", StrokeColor = "#CBD5E1", StrokeThickness = 0.7, ZIndex = 1
-            });
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 172, Y = 51, Width = 144, Height = 12,
-                Text = "MANILA OFFICE",
-                FontFamily = "Segoe UI", FontSize = 6.8, IsBold = true,
-                TextColor = "#0F2C7E", Alignment = TextAlignment.Center, ZIndex = 2
-            });
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 170, Y = 64, Width = 148, Height = 54,
-                Text = "13 Linaw St. Sta. Mesa Heights,\nQuezon City, Philippines\nTel. No.: (+632) 4485128 to 30\n(+632) 712 4568; (+632) 712 2632\nFax No.: (632) 712 6446",
-                FontFamily = "Segoe UI", FontSize = 6.0,
-                TextColor = "#334155", Alignment = TextAlignment.Center, ZIndex = 2
+                FillColor = "#2563EB", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
             });
             template.Front.Elements.Add(new ShapeElement
             {
-                X = 184, Y = 122, Width = 120, Height = 0.8,
+                X = 210, Y = 4, Width = 126, Height = 2,
                 ShapeKind = ShapeType.Rectangle,
-                FillColor = "#CBD5E1", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 2
-            });
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 172, Y = 128, Width = 144, Height = 12,
-                Text = "CEBU OFFICE",
-                FontFamily = "Segoe UI", FontSize = 6.8, IsBold = true,
-                TextColor = "#0F2C7E", Alignment = TextAlignment.Center, ZIndex = 2
-            });
-            template.Front.Elements.Add(new TextElement
-            {
-                X = 170, Y = 141, Width = 148, Height = 24,
-                Text = "Tel. Nos.: +63 (032) 266 7279\n+63 (032) 266 732",
-                FontFamily = "Segoe UI", FontSize = 6.0,
-                TextColor = "#334155", Alignment = TextAlignment.Center, ZIndex = 2
+                FillColor = "#38BDF8", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 0
             });
 
-            // Clean Bottom Royal-Blue Accent Trim
+            // Bottom Royal-Blue Accent Bar
             template.Front.Elements.Add(new ShapeElement
             {
                 X = 0, Y = 188, Width = 336, Height = 4,
                 ShapeKind = ShapeType.Rectangle,
-                FillColor = "#0F2C7E", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 2
+                FillColor = "#0F2C7E", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 8
+            });
+
+            // Modern Blue-Glass Corporate Building Graphic (Bottom Right)
+            if (!string.IsNullOrEmpty(buildingBase64))
+            {
+                template.Front.Elements.Add(new ImageElement
+                {
+                    X = 250, Y = 72, Width = 86, Height = 116,
+                    ImageBase64 = buildingBase64, ImagePath = buildingPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, Opacity = 0.95, ZIndex = 1
+                });
+            }
+
+            // Top-Right Heritage Identity: Circular "H" Emblem + Company Name
+            if (!string.IsNullOrEmpty(emblemBase64))
+            {
+                template.Front.Elements.Add(new ImageElement
+                {
+                    X = 192, Y = 12, Width = 28, Height = 28,
+                    ImageBase64 = emblemBase64, ImagePath = emblemPath,
+                    Stretch = System.Windows.Media.Stretch.Uniform, ZIndex = 3
+                });
+            }
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 222, Y = 14, Width = 104, Height = 26,
+                Text = "Heritage Multi-Office\nProducts, Inc.",
+                FontFamily = "Georgia", FontSize = 8.4, IsBold = true, IsItalic = true,
+                TextColor = "#0F2C7E", Alignment = TextAlignment.Right, ZIndex = 3
+            });
+
+            // Office Address Right-Aligned Below Heritage Logo
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 152, Y = 42, Width = 174, Height = 58,
+                Text = "13 Linaw St. Sta. Mesa Heights, Quezon City\nManila: (+632) 4485128 to 30 / 712 4568\nFax: (632) 712 6446  |  www.hmopi.net\nCebu: +63 (032) 266 7279 / 266 732",
+                FontFamily = "Arial", FontSize = 5.6,
+                TextColor = "#374151", Alignment = TextAlignment.Right, ZIndex = 3
+            });
+
+            // Left Vertical Accent Bar beside Name
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 14, Y = 58, Width = 3, Height = 36, CornerRadius = 1.5,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#2563EB", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 2
+            });
+
+            // Employee Name & Title (Left Side — Saved Mary Ang Details)
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 22, Y = 58, Width = 180, Height = 20,
+                Text = "MARY ANG",
+                FontFamily = "Arial", FontSize = 13.0, IsBold = true,
+                TextColor = "#0F2C7E", Alignment = TextAlignment.Left, ZIndex = 3
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 22, Y = 78, Width = 180, Height = 15,
+                Text = "Chief Operating Officer",
+                FontFamily = "Arial", FontSize = 7.6, IsBold = true,
+                TextColor = "#1E3A8A", Alignment = TextAlignment.Left, ZIndex = 3
+            });
+
+            // Soft Contact Info Backdrop Card (Left Side)
+            template.Front.Elements.Add(new ShapeElement
+            {
+                X = 14, Y = 104, Width = 202, Height = 44, CornerRadius = 4,
+                ShapeKind = ShapeType.Rectangle,
+                FillColor = "#F8FAFC", StrokeColor = "#E2E8F0", StrokeThickness = 0.7, ZIndex = 2
+            });
+            template.Front.Elements.Add(new TextElement
+            {
+                X = 20, Y = 110, Width = 192, Height = 34,
+                Text = "Mob No: +639209016459 / 09178276148\nEmail: maryang@hmopi.net\nWebsite: www.hmopi.net",
+                FontFamily = "Arial", FontSize = 6.9,
+                TextColor = "#1F2937", Alignment = TextAlignment.Left, ZIndex = 3
             });
 
             // =====================================================================
