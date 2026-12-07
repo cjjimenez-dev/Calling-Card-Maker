@@ -616,27 +616,28 @@ namespace Calling_Card_Generator.Services
                 TextColor = "#0369A1", Alignment = TextAlignment.Left, ZIndex = 2
             });
 
-            // Row 1 (Highlighted Featured 4): QnE | PAR | iVendRetail | AutoCount
+            // Row 1 (Highlighted Featured 5): QnE | PAR | iVendRetail | AutoCount | PAYRECON.PH
             var row1Items = new (string File, double ImgW, double ImgH, string FillColor)[]
             {
-                ("logo_qne.png", 44, 21, "#FFFFFF"),
-                ("logo_par.png", 46, 21, "#FFFFFF"),
-                ("logo_ivend.png", 58, 22, "#144274"),
-                ("logo_autocount.png", 36, 22, "#FFFFFF")
+                ("logo_qne.png", 40, 20, "#FFFFFF"),
+                ("logo_par.png", 42, 20, "#FFFFFF"),
+                ("logo_ivend.png", 50, 21, "#144274"),
+                ("logo_autocount.png", 34, 21, "#FFFFFF"),
+                ("logo_payrecon.png", 51, 13, "#FFFFFF")
             };
             for (int i = 0; i < row1Items.Length; i++)
             {
-                double px = 18 + i * 76;
+                double px = 18 + i * 60.75;
                 var it = row1Items[i];
                 template.Back.Elements.Add(new ShapeElement
                 {
-                    X = px, Y = 43, Width = 72, Height = 28, CornerRadius = 4,
+                    X = px, Y = 43, Width = 57, Height = 28, CornerRadius = 4,
                     ShapeKind = ShapeType.Rectangle,
                     FillColor = it.FillColor, StrokeColor = "#2563EB", StrokeThickness = 1.2, ZIndex = 2
                 });
                 template.Back.Elements.Add(new ShapeElement
                 {
-                    X = px, Y = 43, Width = 72, Height = 2.5, CornerRadius = 1.25,
+                    X = px, Y = 43, Width = 57, Height = 2.5, CornerRadius = 1.25,
                     ShapeKind = ShapeType.Rectangle,
                     FillColor = "#2563EB", StrokeColor = "Transparent", StrokeThickness = 0, ZIndex = 3
                 });
@@ -646,7 +647,7 @@ namespace Calling_Card_Generator.Services
                 {
                     template.Back.Elements.Add(new ImageElement
                     {
-                        X = px + (72 - it.ImgW) / 2.0,
+                        X = px + (57 - it.ImgW) / 2.0,
                         Y = 45.5 + (25.5 - it.ImgH) / 2.0,
                         Width = it.ImgW,
                         Height = it.ImgH,
@@ -658,22 +659,21 @@ namespace Calling_Card_Generator.Services
                 }
             }
 
-            // Row 2 (Supporting 5): MYOB | MY Enterprise | PAYROLL one | picoPOS | POSIFLEX
+            // Row 2 (Supporting 4 — MY Enterprise removed): MYOB | PAYROLL one | picoPOS | POSIFLEX
             var row2Items = new (string File, double ImgW, double ImgH, string BorderColor)[]
             {
-                ("logo_myob.png", 40, 18, "#CBD5E1"),
-                ("logo_my_enterprise.png", 44, 18, "#CBD5E1"),
+                ("logo_myob.png", 44, 18, "#CBD5E1"),
                 ("logo_payroll1.png", 19, 19, "#CBD5E1"),
-                ("logo_picopos.png", 48, 17, "#CBD5E1"),
-                ("logo_posiflex.png", 50, 11, "#E60012")
+                ("logo_picopos.png", 52, 18, "#CBD5E1"),
+                ("logo_posiflex.png", 56, 12, "#E60012")
             };
             for (int i = 0; i < row2Items.Length; i++)
             {
-                double px = 18 + i * 60.75;
+                double px = 18 + i * 76;
                 var it = row2Items[i];
                 template.Back.Elements.Add(new ShapeElement
                 {
-                    X = px, Y = 75, Width = 57, Height = 22, CornerRadius = 3,
+                    X = px, Y = 75, Width = 72, Height = 22, CornerRadius = 3,
                     ShapeKind = ShapeType.Rectangle,
                     FillColor = "#FFFFFF", StrokeColor = it.BorderColor, StrokeThickness = 0.7, ZIndex = 2
                 });
@@ -683,7 +683,7 @@ namespace Calling_Card_Generator.Services
                 {
                     template.Back.Elements.Add(new ImageElement
                     {
-                        X = px + (57 - it.ImgW) / 2.0,
+                        X = px + (72 - it.ImgW) / 2.0,
                         Y = 75 + (22 - it.ImgH) / 2.0,
                         Width = it.ImgW,
                         Height = it.ImgH,
